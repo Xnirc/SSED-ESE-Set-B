@@ -1,0 +1,94 @@
+﻿=== Prometheus Active Target (food-ordering) ===
+{
+    "discoveredLabels":  {
+                             "__address__":  "10.244.0.20:8080",
+                             "__always_scrape_classic_histograms__":  "false",
+                             "__convert_classic_histograms_to_nhcb__":  "false",
+                             "__meta_kubernetes_endpoint_address_target_kind":  "Pod",
+                             "__meta_kubernetes_endpoint_address_target_name":  "backend-8c995dbb9-9r8qp",
+                             "__meta_kubernetes_endpoint_node_name":  "ssed-lab-control-plane",
+                             "__meta_kubernetes_endpoint_port_name":  "http",
+                             "__meta_kubernetes_endpoint_port_protocol":  "TCP",
+                             "__meta_kubernetes_endpoint_ready":  "true",
+                             "__meta_kubernetes_endpoints_annotation_endpoints_kubernetes_io_last_change_trigger_time":  "2026-12-18T08:42:22Z",
+                             "__meta_kubernetes_endpoints_annotationpresent_endpoints_kubernetes_io_last_change_trigger_time":  "true",
+                             "__meta_kubernetes_endpoints_label_app":  "backend",
+                             "__meta_kubernetes_endpoints_label_app_kubernetes_io_part_of":  "food-ordering-system",
+                             "__meta_kubernetes_endpoints_labelpresent_app":  "true",
+                             "__meta_kubernetes_endpoints_labelpresent_app_kubernetes_io_part_of":  "true",
+                             "__meta_kubernetes_endpoints_name":  "backend",
+                             "__meta_kubernetes_namespace":  "food-ordering",
+                             "__meta_kubernetes_pod_annotation_prometheus_io_path":  "/actuator/prometheus",
+                             "__meta_kubernetes_pod_annotation_prometheus_io_port":  "8080",
+                             "__meta_kubernetes_pod_annotation_prometheus_io_scrape":  "true",
+                             "__meta_kubernetes_pod_annotationpresent_prometheus_io_path":  "true",
+                             "__meta_kubernetes_pod_annotationpresent_prometheus_io_port":  "true",
+                             "__meta_kubernetes_pod_annotationpresent_prometheus_io_scrape":  "true",
+                             "__meta_kubernetes_pod_container_image":  "xnirc/food-ordering-backend:v1",
+                             "__meta_kubernetes_pod_container_init":  "false",
+                             "__meta_kubernetes_pod_container_name":  "backend",
+                             "__meta_kubernetes_pod_container_port_name":  "http",
+                             "__meta_kubernetes_pod_container_port_number":  "8080",
+                             "__meta_kubernetes_pod_container_port_protocol":  "TCP",
+                             "__meta_kubernetes_pod_controller_kind":  "ReplicaSet",
+                             "__meta_kubernetes_pod_controller_name":  "backend-8c995dbb9",
+                             "__meta_kubernetes_pod_host_ip":  "172.21.0.2",
+                             "__meta_kubernetes_pod_ip":  "10.244.0.20",
+                             "__meta_kubernetes_pod_label_app":  "backend",
+                             "__meta_kubernetes_pod_label_pod_template_hash":  "8c995dbb9",
+                             "__meta_kubernetes_pod_labelpresent_app":  "true",
+                             "__meta_kubernetes_pod_labelpresent_pod_template_hash":  "true",
+                             "__meta_kubernetes_pod_name":  "backend-8c995dbb9-9r8qp",
+                             "__meta_kubernetes_pod_node_name":  "ssed-lab-control-plane",
+                             "__meta_kubernetes_pod_phase":  "Running",
+                             "__meta_kubernetes_pod_ready":  "true",
+                             "__meta_kubernetes_pod_uid":  "c7356af7-0eca-44ba-90a3-4c73eee7595d",
+                             "__meta_kubernetes_service_annotation_kubectl_kubernetes_io_last_applied_configuration":  "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"backend\",\"app.kubernetes.io/part-of\":\"food-ordering-system\"},\"name\":\"backend\",\"namespace\":\"food-ordering\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":8080,\"targetPort\":8080}],\"selector\":{\"app\":\"backend\"},\"type\":\"ClusterIP\"}}\n",
+                             "__meta_kubernetes_service_annotationpresent_kubectl_kubernetes_io_last_applied_configuration":  "true",
+                             "__meta_kubernetes_service_label_app":  "backend",
+                             "__meta_kubernetes_service_label_app_kubernetes_io_part_of":  "food-ordering-system",
+                             "__meta_kubernetes_service_labelpresent_app":  "true",
+                             "__meta_kubernetes_service_labelpresent_app_kubernetes_io_part_of":  "true",
+                             "__meta_kubernetes_service_name":  "backend",
+                             "__metrics_path__":  "/actuator/prometheus",
+                             "__scheme__":  "http",
+                             "__scrape_interval__":  "15s",
+                             "__scrape_native_histograms__":  "false",
+                             "__scrape_timeout__":  "10s",
+                             "job":  "serviceMonitor/food-ordering/food-ordering-backend/0"
+                         },
+    "labels":  {
+                   "container":  "backend",
+                   "endpoint":  "http",
+                   "instance":  "10.244.0.20:8080",
+                   "job":  "backend",
+                   "namespace":  "food-ordering",
+                   "pod":  "backend-8c995dbb9-9r8qp",
+                   "service":  "backend"
+               },
+    "scrapePool":  "serviceMonitor/food-ordering/food-ordering-backend/0",
+    "scrapeUrl":  "http://10.244.0.20:8080/actuator/prometheus",
+    "globalUrl":  "http://10.244.0.20:8080/actuator/prometheus",
+    "lastError":  "",
+    "lastScrape":  "2026-12-18T08:52:48.37560926Z",
+    "lastScrapeDuration":  0.009707378,
+    "health":  "up",
+    "scrapeInterval":  "15s",
+    "scrapeTimeout":  "10s"
+}
+
+=== Query 1: HTTP Request Rate ===
+PromQL: sum(rate(http_server_requests_seconds_count{namespace="food-ordering"}[5m]))
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797583974.886,"0.5088272759493138"]}]}}
+
+=== Query 2: 95th Percentile Latency ===
+PromQL: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="food-ordering"}[5m])))
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797583974.982,"1.7558700167499999"]}]}}
+
+=== Query 3: HTTP 5xx Error Rate ===
+PromQL: sum(rate(http_server_requests_seconds_count{namespace="food-ordering",status=~"5.."}[5m]))
+{"status":"success","data":{"resultType":"vector","result":[]}}
+
+=== Query 4: Backend Pod Readiness (kube-state-metrics) ===
+PromQL: sum(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797583975.086,"1"]}]}}
